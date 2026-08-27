@@ -1,0 +1,31 @@
+// Merge fragment — installed into your opencode.jsonc under the top-level
+// "mcp", "tools", and "agent" keys. install.sh deep-merges this in without
+// touching any other settings you already have.
+{
+  "mcp": {
+    "context7": {
+      "type": "remote",
+      "url": "https://mcp.context7.com/mcp"
+      // Optional, for higher rate limits — sign up free and set the env var:
+      // "headers": { "CONTEXT7_API_KEY": "{env:CONTEXT7_API_KEY}" }
+    },
+    "gh_grep": {
+      "type": "remote",
+      "url": "https://mcp.grep.app"
+    }
+  },
+  // Disabled globally, re-enabled only for stalker below — keeps external
+  // research tools scoped to the one agent built for it.
+  "tools": {
+    "context7*": false,
+    "gh_grep*": false
+  },
+  "agent": {
+    "stalker": {
+      "tools": {
+        "context7*": true,
+        "gh_grep*": true
+      }
+    }
+  }
+}
