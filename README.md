@@ -68,8 +68,9 @@ files with this repo's versions and re-merges the MCP config fragment.
 
 - `agents/*.md` → copied to `<target>/agents/`
 - `config/opencode.mcp.jsonc` → deep-merged into `<target>/opencode.jsonc`
-  (registers the `context7` and `gh_grep` MCP servers, disables their tools
-  globally, re-enables them only for `stalker`)
+  (sets `default_agent` to `shadowbroker`, registers the `context7` and
+  `gh_grep` MCP servers, disables their tools globally, re-enables them only
+  for `stalker`)
 
 **Note:** the merge step parses your existing `opencode.jsonc` with `jq`,
 which means any `//` comments in it won't survive a re-run. Keep
@@ -98,8 +99,8 @@ opencode agent list
 ## Uninstall
 
 Remove the four files from `<target>/agents/` and manually delete the
-`mcp.context7`, `mcp.gh_grep`, `tools.context7*`, `tools.gh_grep*`, and
-`agent.stalker` keys from `<target>/opencode.jsonc`.
+`default_agent`, `mcp.context7`, `mcp.gh_grep`, `tools.context7*`,
+`tools.gh_grep*`, and `agent.stalker` keys from `<target>/opencode.jsonc`.
 
 ## For AI agents: how to apply this repo
 
@@ -120,10 +121,12 @@ this repo:
    consistent and idempotent.
 5. If the user already has custom keys in their `opencode.jsonc`
    (providers, other MCP servers, other agents), the merge preserves them —
-   only `mcp.context7`, `mcp.gh_grep`, `tools.context7*`, `tools.gh_grep*`,
-   and `agent.stalker` are added/overwritten. Mention to the user that
-   inline `//` comments in their existing `opencode.jsonc` will be stripped
-   by the merge.
+   only `default_agent`, `mcp.context7`, `mcp.gh_grep`, `tools.context7*`,
+   `tools.gh_grep*`, and `agent.stalker` are added/overwritten. If the user
+   already had a different `default_agent` set, tell them this will
+   overwrite it to `shadowbroker` and confirm that's what they want. Mention
+   that inline `//` comments in their existing `opencode.jsonc` will be
+   stripped by the merge.
 
 ## Roadmap
 

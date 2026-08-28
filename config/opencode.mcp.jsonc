@@ -1,7 +1,11 @@
 // Merge fragment — installed into your opencode.jsonc under the top-level
-// "mcp", "tools", and "agent" keys. install.sh deep-merges this in without
-// touching any other settings you already have.
+// "default_agent", "mcp", "tools", and "agent" keys. install.sh deep-merges
+// this in without touching any other settings you already have.
 {
+  // Start every session (TUI, `opencode run`, desktop, GitHub Action) on
+  // Shadowbroker instead of the built-in "build" agent. Must be a primary
+  // agent — subagents (weaver/stalker/phantom) can't be set here.
+  "default_agent": "shadowbroker",
   "mcp": {
     "context7": {
       "type": "remote",
